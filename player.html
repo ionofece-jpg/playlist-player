@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Playlist YouTube in Loop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #player {
+      width: 100%;
+      height: 100%;
+      max-width: 1280px;
+      max-height: 720px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="player"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+  let player;
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      playerVars: {
+        listType: 'playlist',
+        list: 'PLD32BS_FRf3mVOfwLj36EcXt21G5UeQzQ',
+        autoplay: 1,
+        loop: 1,
+        playlist: 'PLD32BS_FRf3mVOfwLj36EcXt21G5UeQzQ',
+        controls: 1,
+        mute: 1
+      },
+      events: {
+        onReady: e => e.target.playVideo()
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
