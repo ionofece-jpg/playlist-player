@@ -30,17 +30,26 @@
 <script>
   let player;
 
+  // Lista dei video della playlist (ID singoli)
+  const videoIds = [
+    'bSyEYh73jOM',
+    'AltroID1',
+    'AltroID2'
+    // aggiungi qui tutti gli ID dei video della tua playlist
+  ];
+
   function onYouTubeIframeAPIReady() {
     player = new YT.Player('player', {
+      height: '720',
+      width: '1280',
       playerVars: {
-        listType: 'playlist',
-        list: 'PLD32BS_FRf3mVOfwLj36EcXt21G5UeQzQ',
         autoplay: 1,
+        controls: 1,   // 0 per nascondere i controlli
         loop: 1,
-        playlist: 'PLD32BS_FRf3mVOfwLj36EcXt21G5UeQzQ',
-        controls: 1,
+        playlist: videoIds.join(','), // loop funziona solo se sono indicati i video
         mute: 1
       },
+      videoId: videoIds[0], // parte dal primo video
       events: {
         onReady: e => e.target.playVideo()
       }
